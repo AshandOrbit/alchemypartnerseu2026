@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alchemy Partners — Transform Materials. Preserve Provenance.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lime: #E8FF00;
+            --lime-dark: #C4D900;
+            --lime-glow: rgba(232, 255, 0, 0.3);
+            --amber: #FFB300;
+            --amber-glow: rgba(255, 179, 0, 0.3);
+            --noir: #0A0A0A;
+            --velvet: #121212;
+            --smoke: #1A1A1A;
+            --slate: #2A2A2A;
+            --cream: #F5F5F5;
+            --text-muted: #888;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--noir);
+            color: var(--cream);
+            line-height: 1.7;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--slate);
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo-mark {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--noir);
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px var(--amber-glow);
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--cream);
+            letter-spacing: 0.05em;
+        }
+        
+        .logo-text span {
+            color: var(--amber);
+            font-weight: 400;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav a {
+            padding: 0.5rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+        
+        .nav a:hover { color: var(--cream); }
+        
+        .nav-cta {
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%) !important;
+            color: var(--noir) !important;
+            font-weight: 600 !important;
+            box-shadow: 0 0 20px var(--amber-glow);
+        }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(255, 179, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(232, 255, 0, 0.08) 0%, transparent 50%);
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--noir) 0%, transparent 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 179, 0, 0.1);
+            border: 1px solid var(--amber);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 600;
+            color: var(--cream);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-title em {
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            border: none;
+            border-radius: 4px;
+            color: var(--noir);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 0 30px var(--amber-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 40px var(--amber-glow);
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 1px solid var(--amber);
+            border-radius: 4px;
+            color: var(--amber);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 179, 0, 0.1);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 0.75rem;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        
+        /* Partner Types */
+        .partners-section {
+            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%);
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .partner-card {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .partner-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--amber), var(--lime));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .partner-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .partner-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--amber);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px var(--amber-glow);
+        }
+        
+        .partner-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .partner-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.75rem;
+        }
+        
+        .partner-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .partner-services {
+            list-style: none;
+        }
+        
+        .partner-services li {
+            padding: 0.4rem 0;
+            font-size: 0.85rem;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .partner-services li::before {
+            content: '→';
+            color: var(--amber);
+        }
+        
+        /* The Alchemy Promise */
+        .promise-section {
+            background: var(--velvet);
+        }
+        
+        .promise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .promise-content h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+        
+        .promise-content h3 em {
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+        
+        .promise-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .promise-list {
+            list-style: none;
+        }
+        
+        .promise-list li {
+            padding: 0.75rem 0;
+            color: var(--cream);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--slate);
+        }
+        
+        .promise-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .promise-list li::before {
+            content: '✓';
+            color: var(--amber);
+            font-weight: 600;
+        }
+        
+        .promise-visual {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        .promise-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--slate);
+        }
+        
+        .promise-stat:last-child {
+            border-bottom: none;
+        }
+        
+        .promise-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .promise-stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--amber);
+        }
+        
+        /* Transformation Process */
+        .process-section {
+            background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%);
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 2rem;
+            color: var(--amber);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .process-number {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--noir);
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 30px var(--amber-glow);
+        }
+        
+        .process-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+        
+        .process-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        /* Materials */
+        .materials-section {
+            background: var(--noir);
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .material-card {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .material-card:hover {
+            border-color: var(--amber);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .material-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .material-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+        
+        .material-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        /* Tiers */
+        .tiers-section {
+            background: var(--velvet);
+        }
+        
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .tier-card {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tier-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--amber);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 40px var(--amber-glow);
+        }
+        
+        .tier-card.featured {
+            border-color: var(--amber);
+            background: linear-gradient(180deg, var(--smoke) 0%, var(--velvet) 100%);
+        }
+        
+        .tier-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            color: var(--noir);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+        
+        .tier-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tier-volume {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .tier-fee {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--amber);
+            margin-bottom: 0.25rem;
+        }
+        
+        .tier-fee span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+        
+        .tier-period {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        
+        .tier-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .tier-features li {
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            color: var(--cream);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .tier-features li::before {
+            content: '✓';
+            color: var(--amber);
+            font-weight: 600;
+        }
+        
+        .tier-btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--amber) 0%, var(--lime) 100%);
+            border: none;
+            border-radius: 4px;
+            color: var(--noir);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .tier-btn:hover {
+            box-shadow: 0 0 30px var(--amber-glow);
+        }
+        
+        /* CTA */
+        .cta-section {
+            background: var(--noir);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--velvet);
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--slate);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-brand {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cream);
+            letter-spacing: 0.05em;
+        }
+        
+        .footer-brand span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0;
+            margin-top: 0.25rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--amber);
+        }
+        
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .partners-grid { grid-template-columns: 1fr; }
+            .promise-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-step::after { display: none; }
+            .materials-grid { grid-template-columns: repeat(2, 1fr); }
+            .tiers-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            .nav { flex-wrap: wrap; justify-content: center; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .process-grid { grid-template-columns: 1fr; }
+            .materials-grid { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-mark">A</div>
+                <div class="logo-text">Alchemy <span>Partners</span></div>
+            </a>
+            <nav class="nav">
+                <a href="#partners">Partner Types</a>
+                <a href="#process">The Process</a>
+                <a href="#tiers">Program Tiers</a>
+                <a href="#apply" class="nav-cta">Apply Now</a>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Partner Program</span>
+            <h1 class="hero-title">Transform Materials. <em>Preserve Provenance.</em></h1>
+            <p class="hero-subtitle">Join the Alchemy network. Transform verified raw materials into finished products while maintaining complete chain of custody. Differentiate your work with documented origin.</p>
+            <div class="hero-cta">
+                <a href="#apply" class="btn-primary">Become a Partner</a>
+                <a href="#process" class="btn-secondary">See The Process</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section partners-section" id="partners">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Partner Types</p>
+                <h2 class="section-title">Who We Partner With</h2>
+                <p class="section-subtitle">Craftspeople and manufacturers who transform raw materials</p>
+            </div>
+            
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-icon">💍</div>
+                    <h3 class="partner-name">Fine Jewelers</h3>
+                    <p class="partner-desc">Create pieces with verified ethical sourcing. Every stone and metal documented from mine to masterpiece.</p>
+                    <ul class="partner-services">
+                        <li>Material provenance transfer</li>
+                        <li>Transformation documentation</li>
+                        <li>Customer certificates</li>
+                        <li>Premium positioning</li>
+                    </ul>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-icon">🏭</div>
+                    <h3 class="partner-name">Manufacturers</h3>
+                    <p class="partner-desc">Industrial-scale transformation with full traceability. Meet compliance requirements with documented chain of custody.</p>
+                    <ul class="partner-services">
+                        <li>Batch tracking</li>
+                        <li>Process documentation</li>
+                        <li>Compliance reporting</li>
+                        <li>API integration</li>
+                    </ul>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-icon">⚙️</div>
+                    <h3 class="partner-name">Industrial Processors</h3>
+                    <p class="partner-desc">Refineries, smelters, and processors that transform raw materials. Maintain verification through processing.</p>
+                    <ul class="partner-services">
+                        <li>Input/output tracking</li>
+                        <li>Mass balance verification</li>
+                        <li>Audit support</li>
+                        <li>Certification maintenance</li>
+                    </ul>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-icon">🔨</div>
+                    <h3 class="partner-name">Fabricators</h3>
+                    <p class="partner-desc">Turn verified metals into components. Aerospace, automotive, electronics — all with documented origin.</p>
+                    <ul class="partner-services">
+                        <li>Component tracking</li>
+                        <li>Customer provenance reports</li>
+                        <li>Supply chain integration</li>
+                        <li>Quality documentation</li>
+                    </ul>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-icon">🎨</div>
+                    <h3 class="partner-name">Artisans & Studios</h3>
+                    <p class="partner-desc">Independent craftspeople who want to offer customers verified ethical materials.</p>
+                    <ul class="partner-services">
+                        <li>Small-batch tracking</li>
+                        <li>Customer certificates</li>
+                        <li>Story integration</li>
+                        <li>Marketing support</li>
+                    </ul>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-icon">🏢</div>
+                    <h3 class="partner-name">Brands & Retailers</h3>
+                    <p class="partner-desc">Luxury brands and retailers who need verified supply chains for their products.</p>
+                    <ul class="partner-services">
+                        <li>Supply chain verification</li>
+                        <li>Brand-level reporting</li>
+                        <li>Customer-facing provenance</li>
+                        <li>ESG documentation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section promise-section">
+        <div class="container">
+            <div class="promise-grid">
+                <div class="promise-content">
+                    <h3>The <em>Alchemy</em> Promise</h3>
+                    <p>When materials pass through your facility, provenance doesn't break — it evolves. Alchemy tracks transformation so the finished product carries its complete story.</p>
+                    <ul class="promise-list">
+                        <li>Revenue share on provenance transfers</li>
+                        <li>Premium pricing for verified products</li>
+                        <li>Marketplace listing for finished goods</li>
+                        <li>Brand differentiation in market</li>
+                        <li>Compliance documentation included</li>
+                        <li>Marketing and co-branding support</li>
+                        <li>API for system integration</li>
+                    </ul>
+                </div>
+                <div class="promise-visual">
+                    <div class="promise-stat">
+                        <span class="promise-stat-label">Transfer Fee Share</span>
+                        <span class="promise-stat-value">Up to 20%</span>
+                    </div>
+                    <div class="promise-stat">
+                        <span class="promise-stat-label">Premium Over Standard</span>
+                        <span class="promise-stat-value">15-30%</span>
+                    </div>
+                    <div class="promise-stat">
+                        <span class="promise-stat-label">Marketplace Buyers</span>
+                        <span class="promise-stat-value">2,400+</span>
+                    </div>
+                    <div class="promise-stat">
+                        <span class="promise-stat-label">Onboarding Time</span>
+                        <span class="promise-stat-value">< 1 week</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section process-section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Transformation</p>
+                <h2 class="section-title">How Provenance Flows</h2>
+                <p class="section-subtitle">From verified input to documented output</p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h4 class="process-title">Receive</h4>
+                    <p class="process-desc">Accept STRIA-certified materials. Provenance transfers automatically to your facility.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h4 class="process-title">Transform</h4>
+                    <p class="process-desc">Document your process. The system tracks what goes in and what comes out.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h4 class="process-title">Certify</h4>
+                    <p class="process-desc">Output receives new certification. Origin story plus transformation documentation.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h4 class="process-title">Sell</h4>
+                    <p class="process-desc">Finished goods carry full provenance. Command premium pricing in market.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section materials-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Materials</p>
+                <h2 class="section-title">What We Track</h2>
+                <p class="section-subtitle">Verified materials from source to finished product</p>
+            </div>
+            
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-icon">🥇</div>
+                    <h4 class="material-name">Gold</h4>
+                    <p class="material-desc">Bars, grain, wire, sheet</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">🥈</div>
+                    <h4 class="material-name">Silver</h4>
+                    <p class="material-desc">Bars, grain, findings</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">💎</div>
+                    <h4 class="material-name">Diamonds</h4>
+                    <p class="material-desc">Rough to polished</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">💠</div>
+                    <h4 class="material-name">Gemstones</h4>
+                    <p class="material-desc">Rough to cut</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">⚙️</div>
+                    <h4 class="material-name">Platinum</h4>
+                    <p class="material-desc">Bars, wire, sheet</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">🔶</div>
+                    <h4 class="material-name">Copper</h4>
+                    <p class="material-desc">Cathode to product</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">⚡</div>
+                    <h4 class="material-name">Lithium</h4>
+                    <p class="material-desc">Concentrate to battery</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">🔧</div>
+                    <h4 class="material-name">Rare Earths</h4>
+                    <p class="material-desc">Ore to component</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section tiers-section" id="tiers">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Program Tiers</p>
+                <h2 class="section-title">Choose Your Level</h2>
+                <p class="section-subtitle">More volume = better economics</p>
+            </div>
+            
+            <div class="tiers-grid">
+                <div class="tier-card">
+                    <h3 class="tier-name">Artisan</h3>
+                    <p class="tier-volume">< 100 transformations/year</p>
+                    <div class="tier-fee">10% <span>fee share</span></div>
+                    <div class="tier-period">per transformation</div>
+                    <ul class="tier-features">
+                        <li>Basic dashboard</li>
+                        <li>Customer certificates</li>
+                        <li>Email support</li>
+                        <li>Marketing templates</li>
+                        <li>Marketplace listing</li>
+                    </ul>
+                    <a href="#apply" class="tier-btn">Get Started</a>
+                </div>
+                
+                <div class="tier-card featured">
+                    <span class="tier-badge">Most Popular</span>
+                    <h3 class="tier-name">Studio</h3>
+                    <p class="tier-volume">100-1,000 transformations/year</p>
+                    <div class="tier-fee">15% <span>fee share</span></div>
+                    <div class="tier-period">per transformation</div>
+                    <ul class="tier-features">
+                        <li>Everything in Artisan</li>
+                        <li>Dedicated success manager</li>
+                        <li>Priority support</li>
+                        <li>Co-branded certificates</li>
+                        <li>Featured marketplace placement</li>
+                        <li>Quarterly business reviews</li>
+                    </ul>
+                    <a href="#apply" class="tier-btn">Apply Now</a>
+                </div>
+                
+                <div class="tier-card">
+                    <h3 class="tier-name">Industrial</h3>
+                    <p class="tier-volume">1,000+ transformations/year</p>
+                    <div class="tier-fee">20% <span>fee share</span></div>
+                    <div class="tier-period">per transformation</div>
+                    <ul class="tier-features">
+                        <li>Everything in Studio</li>
+                        <li>API access</li>
+                        <li>ERP integration</li>
+                        <li>Batch processing</li>
+                        <li>Volume discounts</li>
+                        <li>Executive sponsor</li>
+                        <li>SLA guarantee</li>
+                    </ul>
+                    <a href="#apply" class="tier-btn">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section" id="apply">
+        <div class="container">
+            <h2 class="cta-title">Ready to Transform?</h2>
+            <p class="cta-subtitle">Join craftspeople and manufacturers building verified supply chains.</p>
+            <a href="mailto:partners@alchemy.supply" class="btn-primary">Apply to Partner Program</a>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                Alchemy Partners
+                <span>Transform materials. Preserve provenance.</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Partner Login</a>
+                <a href="#">Documentation</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-copy">
+                © 2025 Alchemy by Element United
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
